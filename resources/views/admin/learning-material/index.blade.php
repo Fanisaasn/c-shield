@@ -8,7 +8,14 @@
     <a href="{{ route('admin.learning-material.create') }}" class="rounded-md bg-teal-500 px-4 py-2 text-sm font-semibold text-navy-950">Tambah Materi</a>
 </div>
 
-<div class="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
+<div class="mt-5">
+    @include('admin.partials.search', ['action' => route('admin.learning-material.index'), 'placeholder' => 'Cari materi berdasarkan judul, deskripsi, atau nama file...'])
+    @if ($search !== '')
+        <p class="mt-2 text-xs text-slate-500">Menampilkan {{ $materials->count() }} dari {{ $total }} materi. Tombol ubah urutan dinonaktifkan selama pencarian.</p>
+    @endif
+</div>
+
+<div class="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
     <table class="min-w-full text-left text-sm">
         <thead class="bg-slate-50 text-xs uppercase text-slate-500">
             <tr>
@@ -20,18 +27,18 @@
             </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
-            @forelse ($materials as $material)
+            @forelse ($materials as $position => $material)
                 <tr>
                     <td class="px-4 py-3">
                         <div class="flex items-center gap-1">
-                            <span class="w-6 font-semibold text-navy-900">{{ $loop->iteration }}</span>
+                            <span class="w-6 font-semibold text-navy-900">{{ $position + 1 }}</span>
                             @foreach (['up' => '↑', 'down' => '↓'] as $direction => $arrow)
                                 <form method="POST" action="{{ route('admin.learning-material.move', $material) }}">
                                     @csrf
                                     <input type="hidden" name="direction" value="{{ $direction }}">
                                     <button class="rounded border border-slate-200 px-2 text-slate-500 hover:bg-slate-50 disabled:opacity-30"
                                             title="{{ $direction === 'up' ? 'Naikkan' : 'Turunkan' }}"
-                                            @disabled($direction === 'up' ? $loop->first : $loop->last)>{{ $arrow }}</button>
+                                            @disabled($search !== '' || ($direction === 'up' ? $position === 0 : $position === $total - 1))>{{ $arrow }}</button>
                                 </form>
                             @endforeach
                         </div>
@@ -56,7 +63,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="5" class="px-4 py-8 text-center text-slate-400">Belum ada materi. Post-Assessment tidak dapat dibuka sampai ada minimal satu materi.</td></tr>
+                <tr><td colspan="5" class="px-4 py-8 text-center text-slate-400">@if ($search !== '')Tidak ada materi yang cocok dengan &ldquo;{{ $search }}&rdquo;.@else Belum ada materi. Post-Assessment tidak dapat dibuka sampai ada minimal satu materi.@endif</td></tr>
             @endforelse
         </tbody>
     </table>

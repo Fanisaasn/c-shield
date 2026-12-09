@@ -33,11 +33,23 @@ class LearningMaterialController extends Controller
     /**
      * List every study material in the order respondents go through them.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $materials = LearningMaterial::ordered();
+        $validated = $request->validate(['q' => ['nullable', 'string', 'max:200']]);
+        $search = trim($validated['q'] ?? '');
+        $needle = mb_strtolower($search);
 
-        return view('admin.learning-material.index', compact('materials'));
+        // Keys keep each material's position in the full order, so its number stays the same while searching.
+        $materials = LearningMaterial::ordered()->values();
+        $total = $materials->count();
+
+        if ($search !== '') {
+            $materials = $materials->filter(fn (LearningMaterial $material) => str_contains(mb_strtolower($material->title), $needle)
+                || str_contains(mb_strtolower((string) $material->description), $needle)
+                || str_contains(mb_strtolower((string) $material->original_name), $needle));
+        }
+
+        return view('admin.learning-material.index', compact('materials', 'search', 'total'));
     }
 
     public function create()

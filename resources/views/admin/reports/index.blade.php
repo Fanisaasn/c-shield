@@ -30,6 +30,11 @@
 <div id="tab-assessment" class="tab-content mt-5">
     {{-- Filter & export --}}
     <form class="grid items-end gap-3 rounded-xl border border-slate-200 bg-white p-4 md:grid-cols-6" method="GET">
+        <div class="md:col-span-6">
+            <label class="mb-1 block text-xs font-medium text-slate-500">Cari Peserta</label>
+            <input type="search" name="q" value="{{ request('q') }}" maxlength="200" placeholder="Cari nama atau domisili peserta..."
+                   class="w-full rounded-md border-slate-300 text-sm">
+        </div>
         <div>
             <label class="mb-1 block text-xs font-medium text-slate-500">Tipe</label>
             <select name="type" class="w-full rounded-md border-slate-300 text-sm">
@@ -140,7 +145,7 @@
             <h3 class="text-sm font-semibold text-navy-900">Data Peserta Webinar</h3>
             <p class="text-xs text-slate-400">Daftar peserta yang mendaftar melalui form registrasi di website.</p>
         </div>
-        <a href="{{ route('admin.reports.export-webinar') }}"
+        <a href="{{ route('admin.reports.export-webinar', array_filter(['wr_q' => request('wr_q')])) }}"
            class="inline-flex items-center gap-2 rounded-md border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-100">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="h-4 w-4">
                 <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -151,8 +156,17 @@
         </a>
     </div>
 
+    <div class="mt-4">
+        @include('admin.partials.search', [
+            'action' => route('admin.reports.index'),
+            'name' => 'wr_q',
+            'hidden' => ['tab' => 'webinar'],
+            'placeholder' => 'Cari nama, email, telepon, instansi, atau judul webinar...',
+        ])
+    </div>
+
     {{-- Webinar registrations table --}}
-    <div class="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
+    <div class="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
         <div class="overflow-x-auto">
             <table class="min-w-full text-left text-sm">
                 <thead class="bg-slate-50 text-xs uppercase text-slate-500">
@@ -187,7 +201,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="9" class="px-4 py-8 text-center text-slate-400">Belum ada peserta webinar yang terdaftar.</td>
+                            <td colspan="9" class="px-4 py-8 text-center text-slate-400">@if (request('wr_q'))Tidak ada peserta yang cocok dengan &ldquo;{{ request('wr_q') }}&rdquo;.@else Belum ada peserta webinar yang terdaftar.@endif</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -217,9 +231,9 @@
         }
     }
 
-    // Initialize: show assessment tab by default
+    // Open the webinar tab after searching or paging it; otherwise show assessment.
     document.addEventListener('DOMContentLoaded', function () {
-        switchTab('assessment');
+        switchTab(@json(request('tab') === 'webinar' || request()->has('wr_page') ? 'webinar' : 'assessment'));
     });
 </script>
 @endpush
