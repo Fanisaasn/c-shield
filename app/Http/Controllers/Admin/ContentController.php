@@ -17,18 +17,10 @@ abstract class ContentController extends Controller
     protected ?string $uploadField = null;
     protected ?string $slugField = null;
 
-    public function index(Request $request)
+    public function index()
     {
-        $validated = $request->validate(['q' => ['nullable', 'string', 'max:200']]);
-        $search = trim($validated['q'] ?? '');
-
-        $items = ($this->model)::query()
-            ->when($search !== '', fn ($query) => $query->whereLike('title', '%'.$search.'%'))
-            ->latest()
-            ->paginate(12)
-            ->withQueryString();
-
-        return view("admin.{$this->view}.index", compact('items', 'search'));
+        $items = ($this->model)::latest()->paginate(12);
+        return view("admin.{$this->view}.index", compact('items'));
     }
 
     public function create() { return view("admin.{$this->view}.form", ['item' => new $this->model]); }
@@ -58,19 +50,32 @@ abstract class ContentController extends Controller
         return redirect()->route("admin.{$this->route}.index")->with('success', 'Data berhasil dihapus.');
     }
 
+    protected array $messages = [];
+
     protected function validated(Request $request, ?Model $item = null): array
     {
         $rules = $this->rules;
         if ($this->slugField) $rules['slug'] = ['nullable', 'string', 'max:255', 'unique:'.$this->route.',slug'.($item ? ','.$item->id : '')];
-        $data = $request->validate($rules);
+        $data = $request->validate($rules, $this->messages);
         $data['is_published'] = $request->boolean('is_published');
-        if ($this->slugField) $data['slug'] = $data['slug'] ?: Str::slug($data['title']);
+        if ($this->slugField) $data['slug'] = $data['slug'] ?: $this->uniqueSlug($data['title'], $item);
         if (array_key_exists('published_at', $data) && !$data['published_at'] && $data['is_published']) $data['published_at'] = now();
         if ($this->uploadField && $request->hasFile($this->uploadField)) {
             $this->deleteUpload($item);
             $data[$this->uploadField] = $request->file($this->uploadField)->store($this->route, 'public');
         }
         return $data;
+    }
+
+    protected function uniqueSlug(string $title, ?Model $item = null): string
+    {
+        $base = Str::slug($title) ?: Str::lower(Str::random(8));
+        $slug = $base;
+        $i = 2;
+        while (($this->model)::where('slug', $slug)->when($item, fn ($q) => $q->whereKeyNot($item->getKey()))->exists()) {
+            $slug = $base.'-'.$i++;
+        }
+        return $slug;
     }
 
     protected function deleteUpload(?Model $item): void

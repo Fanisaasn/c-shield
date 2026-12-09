@@ -15,26 +15,15 @@ class AssessmentController extends Controller
 
     public const MAX_OPTIONS = 5;
 
-    public function index(Request $request)
+    public function index()
     {
-        $validated = $request->validate(['q' => ['nullable', 'string', 'max:200']]);
-        $search = trim($validated['q'] ?? '');
-
-        $allQuestions = AssessmentQuestion::query()
+        $questions = AssessmentQuestion::query()
             ->with(['options' => fn ($query) => $query->orderBy('order')])
             ->withCount('answers')
             ->orderBy('order')
             ->get();
 
-        // Keys keep each question's position in the full list, so its number stays the same while searching.
-        $questions = $search === ''
-            ? $allQuestions
-            : $allQuestions->filter(fn (AssessmentQuestion $question) => str_contains(mb_strtolower($question->question), mb_strtolower($search))
-                || $question->options->contains(fn ($option) => str_contains(mb_strtolower($option->option_text), mb_strtolower($search))));
-
-        $totalQuestions = $allQuestions->count();
-
-        return view('admin.assessments.index', compact('questions', 'search', 'totalQuestions'));
+        return view('admin.assessments.index', compact('questions'));
     }
 
     public function storeQuestion(Request $request): RedirectResponse

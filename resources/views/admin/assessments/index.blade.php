@@ -22,24 +22,14 @@
 <section class="mt-6 rounded-xl border border-slate-200 bg-white p-5">
     <div class="flex items-center justify-between">
         <h2 class="font-heading font-bold">Daftar soal</h2>
-        <span class="text-xs text-slate-500">
-            @if ($search !== '')
-                {{ $questions->count() }} dari {{ $totalQuestions }} soal
-            @else
-                {{ $totalQuestions }} soal
-            @endif
-        </span>
-    </div>
-
-    <div class="mt-4">
-        @include('admin.partials.search', ['action' => route('admin.assessments.index'), 'placeholder' => 'Cari teks soal atau pilihan jawaban...'])
+        <span class="text-xs text-slate-500">{{ $questions->count() }} soal</span>
     </div>
 
     <ol class="mt-4 space-y-4">
-        @forelse ($questions as $position => $question)
+        @forelse ($questions as $question)
             <li class="rounded-lg border border-slate-200 p-4">
                 <div class="flex items-start gap-3">
-                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-900 text-xs font-bold text-white">{{ $position + 1 }}</span>
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-900 text-xs font-bold text-white">{{ $loop->iteration }}</span>
                     <div class="min-w-0 flex-1">
                         <p class="text-sm font-medium text-navy-900">{{ $question->question }}</p>
 
@@ -85,13 +75,7 @@
                 </div>
             </li>
         @empty
-            <li class="rounded-lg border border-dashed border-slate-300 p-6 text-center text-sm text-slate-400">
-                @if ($search !== '')
-                    Tidak ada soal yang cocok dengan &ldquo;{{ $search }}&rdquo;.
-                @else
-                    Belum ada soal.
-                @endif
-            </li>
+            <li class="rounded-lg border border-dashed border-slate-300 p-6 text-center text-sm text-slate-400">Belum ada soal.</li>
         @endforelse
     </ol>
 </section>
