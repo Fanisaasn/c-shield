@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rani vs Si Tipu</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="game" id="game" data-round="0">
+        <header class="hud">
+            <div class="saldo"><span>Saldo Rani</span><b id="saldo">Rp5.000.000</b></div>
+            <ol class="dots" id="dots" aria-label="Ronde"></ol>
+            <button type="button" class="icon" id="mute" aria-label="Matikan suara" aria-pressed="false"></button>
+            <button type="button" class="icon" id="full" aria-label="Layar penuh"></button>
+        </header>
+        <div class="who rani" id="rani" data-mood="happy" aria-hidden="true"></div>
+        <div class="who tipu" id="tipu" data-mood="sly" aria-hidden="true"></div>
+        <p class="taunt" id="taunt"></p>
+        <div class="coins" id="coins" aria-hidden="true"></div>
+        <section class="panel" id="panel" aria-live="polite"></section>
+    </main>
+    <script src="game.js"></script>
+</body>
+</html>
