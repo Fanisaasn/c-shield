@@ -176,12 +176,12 @@
                                 <input type="hidden" name="webinar_id" value="{{ $selectedWebinar->id }}">
                                 
                                 <div class="relative flex-1 min-w-[200px]">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="absolute left-3 top-2.5 h-4 w-4 text-slate-400">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400">
                                         <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/>
                                         <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
                                     </svg>
                                     <input type="text" name="search" value="{{ request('search') }}"
-                                           placeholder="Cari nama, email, telepon, referensi..."
+                                           placeholder="Cari nama, email, telepon, referensi..." style="padding-left: 2.25rem"
                                            class="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500">
                                 </div>
 
@@ -208,8 +208,13 @@
 
                         {{-- Tabel Daftar Pendaftar --}}
                         <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                            {{-- Header tabel disembunyikan di HP, jadi "pilih semua" disediakan di sini. --}}
+                            <label class="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-600 md:hidden">
+                                <input type="checkbox" onchange="toggleSelectAll(this)" class="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500">
+                                Pilih semua peserta
+                            </label>
                             <div class="overflow-x-auto">
-                                <table class="w-full text-left text-xs sm:text-sm">
+                                <table class="stack-table w-full text-left text-xs sm:text-sm">
                                     <thead class="border-b border-slate-200 bg-slate-50 font-heading text-xs font-bold uppercase tracking-wider text-slate-600">
                                         <tr>
                                             <th class="w-10 px-4 py-3 text-center">
@@ -227,23 +232,25 @@
                                     <tbody class="divide-y divide-slate-100">
                                         @forelse ($registrations as $index => $reg)
                                             <tr class="hover:bg-slate-50/70 transition" data-reg-id="{{ $reg->id }}" data-reg-name="{{ $reg->name }}" data-reg-email="{{ $reg->email }}">
-                                                <td class="px-4 py-3 text-center">
+                                                <td data-label="Pilih" class="px-4 py-3 text-center">
                                                     <input type="checkbox" name="selected_participant[]" value="{{ $reg->id }}"
                                                            onchange="updateSelectionCount()"
                                                            class="participant-checkbox h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500">
                                                 </td>
-                                                <td class="px-4 py-3">
-                                                    <p class="font-bold text-navy-900">{{ $reg->name }}</p>
-                                                    <p class="text-xs text-slate-500">{{ $reg->email }}</p>
+                                                <td data-label="Nama" class="px-4 py-3">
+                                                    <div class="min-w-0">
+                                                        <p class="font-bold text-navy-900">{{ $reg->name }}</p>
+                                                        <p class="text-xs text-slate-500">{{ $reg->email }}</p>
+                                                    </div>
                                                 </td>
-                                                <td class="px-4 py-3">
+                                                <td data-label="No. Telepon" class="px-4 py-3">
                                                     @if ($reg->phone)
                                                         <span class="font-mono text-slate-700">{{ $reg->phone }}</span>
                                                     @else
                                                         <span class="text-xs text-slate-400">-</span>
                                                     @endif
                                                 </td>
-                                                <td class="px-4 py-3">
+                                                <td data-label="Referensi" class="px-4 py-3">
                                                     @if ($reg->referral_source)
                                                         <span class="inline-flex items-center gap-1 rounded-md bg-purple-50 px-2.5 py-1 text-xs font-semibold text-purple-700">
                                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-3 w-3">
@@ -255,11 +262,13 @@
                                                         <span class="text-xs text-slate-400 italic">Tidak tersedia / Mandiri</span>
                                                     @endif
                                                 </td>
-                                                <td class="px-4 py-3 text-xs text-slate-600">
-                                                    <p class="font-medium text-slate-800">{{ $reg->institution ?: '-' }}</p>
-                                                    <p class="text-slate-400">{{ $reg->occupation ?: '' }}</p>
+                                                <td data-label="Instansi / Profesi" class="px-4 py-3 text-xs text-slate-600">
+                                                    <div class="min-w-0">
+                                                        <p class="font-medium text-slate-800">{{ $reg->institution ?: '-' }}</p>
+                                                        <p class="text-slate-400">{{ $reg->occupation ?: '' }}</p>
+                                                    </div>
                                                 </td>
-                                                <td class="px-4 py-3 text-center">
+                                                <td data-label="Status Email" class="px-4 py-3 text-center">
                                                     @if ($reg->email_status === 'sent')
                                                         <span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800" title="{{ $reg->email_sent_at ? 'Dikirim: ' . $reg->email_sent_at->format('d/m/Y H:i') : 'Terkirim' }}">
                                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-3 w-3">
@@ -283,7 +292,7 @@
                                                         </span>
                                                     @endif
                                                 </td>
-                                                <td class="px-4 py-3 text-right">
+                                                <td data-label="Aksi" class="px-4 py-3 text-right">
                                                     <div class="flex items-center justify-end gap-1.5">
                                                         {{-- Tombol Kirim Email ke Satu Peserta --}}
                                                         <form method="POST" action="{{ route('admin.webinar-registrations.send-single', $reg) }}" class="inline"
@@ -367,7 +376,7 @@
                                         <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
                                 </div>
-                                <input type="text" id="meeting_link" name="meeting_link" required
+                                <input type="text" id="meeting_link" name="meeting_link" required style="padding-left: 2.5rem"
                                        value="{{ old('meeting_link', $selectedWebinar->meeting_link) }}"
                                        oninput="updatePreview()"
                                        placeholder="https://zoom.us/j/123456789 atau https://meet.google.com/..."

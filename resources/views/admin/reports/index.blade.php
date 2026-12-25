@@ -30,6 +30,11 @@
 <div id="tab-assessment" class="tab-content mt-5">
     {{-- Filter & export --}}
     <form class="grid items-end gap-3 rounded-xl border border-slate-200 bg-white p-4 md:grid-cols-6" method="GET">
+        <div class="md:col-span-6">
+            <label class="mb-1 block text-xs font-medium text-slate-500">Cari Peserta</label>
+            <input type="search" name="q" value="{{ request('q') }}" maxlength="200" placeholder="Cari nama atau domisili peserta..."
+                   class="w-full rounded-md border-slate-300 text-sm">
+        </div>
         <div>
             <label class="mb-1 block text-xs font-medium text-slate-500">Tipe</label>
             <select name="type" class="w-full rounded-md border-slate-300 text-sm">
@@ -72,7 +77,7 @@
     {{-- Assessment table --}}
     <div class="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
         <div class="overflow-x-auto">
-            <table class="min-w-full text-left text-sm">
+            <table class="stack-table min-w-full text-left text-sm">
                 <thead class="bg-slate-50 text-xs uppercase text-slate-500">
                     <tr>
                         <th class="px-4 py-3">No</th>
@@ -90,21 +95,21 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse($attempts as $attempt)
                         <tr class="hover:bg-slate-50/50 transition">
-                            <td class="px-4 py-3 text-slate-400">{{ $attempts->firstItem() + $loop->index }}</td>
-                            <td class="px-4 py-3">
+                            <td data-label="No" class="px-4 py-3 text-slate-400">{{ $attempts->firstItem() + $loop->index }}</td>
+                            <td data-label="Peserta" class="px-4 py-3">
                                 <p class="font-medium">{{ $attempt->user?->name ?? '-' }}</p>
                             </td>
-                            <td class="px-4 py-3 text-slate-600">{{ $attempt->user?->gender ?? '-' }}</td>
-                            <td class="px-4 py-3 text-slate-600">{{ $attempt->user?->age ?? '-' }}</td>
-                            <td class="px-4 py-3 text-slate-600">{{ $attempt->user?->education ?? '-' }}</td>
-                            <td class="px-4 py-3 text-slate-600">{{ $attempt->user?->domicile ?? '-' }}</td>
-                            <td class="px-4 py-3">
+                            <td data-label="Jenis Kelamin" class="px-4 py-3 text-slate-600">{{ $attempt->user?->gender ?? '-' }}</td>
+                            <td data-label="Usia" class="px-4 py-3 text-slate-600">{{ $attempt->user?->age ?? '-' }}</td>
+                            <td data-label="Pendidikan" class="px-4 py-3 text-slate-600">{{ $attempt->user?->education ?? '-' }}</td>
+                            <td data-label="Domisili" class="px-4 py-3 text-slate-600">{{ $attempt->user?->domicile ?? '-' }}</td>
+                            <td data-label="Tipe" class="px-4 py-3">
                                 <span class="inline-flex rounded-full px-2 py-0.5 text-xs font-semibold {{ $attempt->type === 'pre' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700' }}">
                                     {{ strtoupper($attempt->type) }}
                                 </span>
                             </td>
-                            <td class="px-4 py-3 font-semibold">{{ $attempt->score }}</td>
-                            <td class="px-4 py-3">
+                            <td data-label="Skor" class="px-4 py-3 font-semibold">{{ $attempt->score }}</td>
+                            <td data-label="Tingkat" class="px-4 py-3">
                                 @php
                                     $levelColors = [
                                         'Sangat Rendah' => 'bg-red-100 text-red-700',
@@ -118,7 +123,7 @@
                                     {{ $attempt->level }}
                                 </span>
                             </td>
-                            <td class="whitespace-nowrap px-4 py-3 text-slate-500">{{ $attempt->completed_at->format('d M Y H:i') }}</td>
+                            <td data-label="Tanggal" class="whitespace-nowrap px-4 py-3 text-slate-500">{{ $attempt->completed_at->format('d M Y H:i') }}</td>
                         </tr>
                     @empty
                         <tr>
@@ -135,13 +140,13 @@
 {{-- ========== TAB: Webinar Registrations ========== --}}
 <div id="tab-webinar" class="tab-content mt-5 hidden">
     {{-- Export --}}
-    <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4">
+    <div class="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
             <h3 class="text-sm font-semibold text-navy-900">Data Peserta Webinar</h3>
             <p class="text-xs text-slate-400">Daftar peserta yang mendaftar melalui form registrasi di website.</p>
         </div>
-        <a href="{{ route('admin.reports.export-webinar') }}"
-           class="inline-flex items-center gap-2 rounded-md border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-100">
+        <a href="{{ route('admin.reports.export-webinar', array_filter(['wr_q' => request('wr_q')])) }}"
+           class="inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-100">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="h-4 w-4">
                 <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                 <polyline points="7 10 12 15 17 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -151,10 +156,19 @@
         </a>
     </div>
 
+    <div class="mt-4">
+        @include('admin.partials.search', [
+            'action' => route('admin.reports.index'),
+            'name' => 'wr_q',
+            'hidden' => ['tab' => 'webinar'],
+            'placeholder' => 'Cari nama, email, telepon, instansi, atau judul webinar...',
+        ])
+    </div>
+
     {{-- Webinar registrations table --}}
-    <div class="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
+    <div class="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
         <div class="overflow-x-auto">
-            <table class="min-w-full text-left text-sm">
+            <table class="stack-table min-w-full text-left text-sm">
                 <thead class="bg-slate-50 text-xs uppercase text-slate-500">
                     <tr>
                         <th class="px-4 py-3">No</th>
@@ -171,23 +185,23 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse($webinarRegistrations as $reg)
                         <tr class="hover:bg-slate-50/50 transition">
-                            <td class="px-4 py-3 text-slate-400">{{ $webinarRegistrations->firstItem() + $loop->index }}</td>
-                            <td class="px-4 py-3">
+                            <td data-label="No" class="px-4 py-3 text-slate-400">{{ $webinarRegistrations->firstItem() + $loop->index }}</td>
+                            <td data-label="Webinar" class="px-4 py-3">
                                 <p class="max-w-[200px] truncate font-medium" title="{{ $reg->webinar?->title }}">{{ $reg->webinar?->title ?? '-' }}</p>
                             </td>
-                            <td class="px-4 py-3 font-medium">{{ $reg->name }}</td>
-                            <td class="px-4 py-3 text-slate-600">{{ $reg->email }}</td>
-                            <td class="px-4 py-3 text-slate-600">{{ $reg->phone ?? '-' }}</td>
-                            <td class="px-4 py-3 text-slate-600">{{ $reg->institution ?? '-' }}</td>
-                            <td class="px-4 py-3 text-slate-600">{{ $reg->occupation ?? '-' }}</td>
-                            <td class="px-4 py-3">
+                            <td data-label="Nama" class="px-4 py-3 font-medium">{{ $reg->name }}</td>
+                            <td data-label="Email" class="px-4 py-3 text-slate-600">{{ $reg->email }}</td>
+                            <td data-label="Telepon" class="px-4 py-3 text-slate-600">{{ $reg->phone ?? '-' }}</td>
+                            <td data-label="Instansi" class="px-4 py-3 text-slate-600">{{ $reg->institution ?? '-' }}</td>
+                            <td data-label="Pekerjaan" class="px-4 py-3 text-slate-600">{{ $reg->occupation ?? '-' }}</td>
+                            <td data-label="Motivasi" class="px-4 py-3">
                                 <p class="max-w-[200px] truncate text-slate-500" title="{{ $reg->motivation }}">{{ $reg->motivation ?? '-' }}</p>
                             </td>
-                            <td class="whitespace-nowrap px-4 py-3 text-slate-500">{{ $reg->created_at->format('d M Y H:i') }}</td>
+                            <td data-label="Tanggal Daftar" class="whitespace-nowrap px-4 py-3 text-slate-500">{{ $reg->created_at->format('d M Y H:i') }}</td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="9" class="px-4 py-8 text-center text-slate-400">Belum ada peserta webinar yang terdaftar.</td>
+                            <td colspan="9" class="px-4 py-8 text-center text-slate-400">@if (request('wr_q'))Tidak ada peserta yang cocok dengan &ldquo;{{ request('wr_q') }}&rdquo;.@else Belum ada peserta webinar yang terdaftar.@endif</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -217,9 +231,9 @@
         }
     }
 
-    // Initialize: show assessment tab by default
+    // Open the webinar tab after searching or paging it; otherwise show assessment.
     document.addEventListener('DOMContentLoaded', function () {
-        switchTab('assessment');
+        switchTab(@json(request('tab') === 'webinar' || request()->has('wr_page') ? 'webinar' : 'assessment'));
     });
 </script>
 @endpush

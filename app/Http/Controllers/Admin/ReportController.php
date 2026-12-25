@@ -14,10 +14,14 @@ class ReportController extends Controller
 
     public function index(Request $request)
     {
+        $request->validate([
+            'q' => ['nullable', 'string', 'max:200'],
+            'wr_q' => ['nullable', 'string', 'max:200'],
+        ]);
+
         $attempts = $this->filteredAttempts($request)->paginate(20)->withQueryString();
 
-        $webinarRegistrations = WebinarRegistration::with('webinar')
-            ->latest()
+        $webinarRegistrations = $this->filteredRegistrations($request)
             ->paginate(20, ['*'], 'wr_page')
             ->withQueryString();
 
@@ -84,7 +88,7 @@ class ReportController extends Controller
      */
     public function exportWebinarRegistrations(Request $request): StreamedResponse
     {
-        $query = WebinarRegistration::with('webinar')->latest();
+        $query = $this->filteredRegistrations($request);
 
         if ($request->filled('webinar_id')) {
             $query->where('webinar_id', $request->webinar_id);
@@ -143,6 +147,36 @@ class ReportController extends Controller
             ->when($request->filled('level'), fn ($q) => $q->where('level', $request->level))
             ->when($request->filled('from'), fn ($q) => $q->whereDate('completed_at', '>=', $request->from))
             ->when($request->filled('to'), fn ($q) => $q->whereDate('completed_at', '<=', $request->to))
+            ->when($this->searchTerm($request, 'q') !== '', fn ($q) => $q->whereHas(
+                'user',
+                fn ($user) => $user->whereLike('name', '%'.$this->searchTerm($request, 'q').'%')
+                    ->orWhereLike('domicile', '%'.$this->searchTerm($request, 'q').'%')
+            ))
             ->latest('completed_at');
+    }
+
+    /**
+     * Build the searchable query for webinar registrations.
+     */
+    private function filteredRegistrations(Request $request)
+    {
+        $search = $this->searchTerm($request, 'wr_q');
+
+        return WebinarRegistration::with('webinar')
+            ->when($search !== '', fn ($query) => $query->where(function ($q) use ($search) {
+                $like = '%'.$search.'%';
+                $q->whereLike('name', $like)
+                    ->orWhereLike('email', $like)
+                    ->orWhereLike('phone', $like)
+                    ->orWhereLike('institution', $like)
+                    ->orWhereLike('occupation', $like)
+                    ->orWhereHas('webinar', fn ($webinar) => $webinar->whereLike('title', $like));
+            }))
+            ->latest();
+    }
+
+    private function searchTerm(Request $request, string $key): string
+    {
+        return mb_substr(trim((string) $request->query($key, '')), 0, 200);
     }
 }
