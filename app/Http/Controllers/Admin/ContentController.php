@@ -17,10 +17,18 @@ abstract class ContentController extends Controller
     protected ?string $uploadField = null;
     protected ?string $slugField = null;
 
-    public function index()
+    public function index(Request $request)
     {
-        $items = ($this->model)::latest()->paginate(12);
-        return view("admin.{$this->view}.index", compact('items'));
+        $validated = $request->validate(['q' => ['nullable', 'string', 'max:200']]);
+        $search = trim($validated['q'] ?? '');
+
+        $items = ($this->model)::query()
+            ->when($search !== '', fn ($query) => $query->whereLike('title', '%'.$search.'%'))
+            ->latest()
+            ->paginate(12)
+            ->withQueryString();
+
+        return view("admin.{$this->view}.index", compact('items', 'search'));
     }
 
     public function create() { return view("admin.{$this->view}.form", ['item' => new $this->model]); }

@@ -37,11 +37,11 @@
         }
     </style>
 </head>
-<body class="flex h-screen overflow-hidden bg-slate-50 font-sans text-navy-900 antialiased">
+<body class="flex h-dvh overflow-hidden bg-slate-50 font-sans text-navy-900 antialiased">
 
     <div id="admin-sidebar-overlay" onclick="document.getElementById('admin-sidebar').classList.add('-translate-x-full'); this.classList.add('hidden')" class="fixed inset-0 z-30 hidden bg-navy-950/50 md:hidden"></div>
 
-    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 flex h-screen w-64 -translate-x-full flex-col bg-navy-900 transition-transform duration-200 md:z-auto md:translate-x-0">
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 flex h-dvh w-64 -translate-x-full flex-col bg-navy-900 transition-transform duration-200 md:z-auto md:translate-x-0">
         <div class="flex items-center gap-2.5 px-6 py-5">
             @if (!empty($appLogoUrl))
                 <img src="{{ $appLogoUrl }}" alt="Logo" class="h-8 w-auto max-w-[130px] object-contain">
@@ -87,19 +87,19 @@
         </div>
     </aside>
 
-    <div class="ml-0 flex h-screen min-w-0 flex-1 flex-col md:ml-64">
-        <header class="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-4 sm:px-6">
-            <div class="flex items-center gap-3">
+    <div class="ml-0 flex h-dvh min-w-0 flex-1 flex-col md:ml-64">
+        <header class="flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-4 sm:px-6">
+            <div class="flex min-w-0 items-center gap-3">
                 <button type="button"
                         onclick="document.getElementById('admin-sidebar').classList.remove('-translate-x-full'); document.getElementById('admin-sidebar-overlay').classList.remove('hidden')"
-                        class="inline-flex items-center justify-center rounded-md p-2 text-slate-500 hover:bg-slate-100 md:hidden" aria-label="Buka menu">
+                        class="inline-flex shrink-0 items-center justify-center rounded-md p-2 text-slate-500 hover:bg-slate-100 md:hidden" aria-label="Buka menu">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="h-6 w-6">
                         <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
                     </svg>
                 </button>
-                <h1 class="font-heading text-lg font-bold text-navy-900">@yield('title', 'Dashboard')</h1>
+                <h1 class="min-w-0 font-heading text-lg font-bold text-navy-900">@yield('title', 'Dashboard')</h1>
             </div>
-            <span class="text-sm text-slate-500">{{ auth('admin')->user()->name }}</span>
+            <span class="hidden shrink-0 text-sm text-slate-500 sm:inline">{{ auth('admin')->user()->name }}</span>
         </header>
 
         <main class="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">

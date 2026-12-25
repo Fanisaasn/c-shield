@@ -22,6 +22,20 @@
     --color-teal-400: #4fc7d6;
 }
 
+/* Admin tables: below the sidebar breakpoint each row becomes a card, so no column is cut off. */
+@media (max-width: 767px) {
+    .stack-table, .stack-table tbody, .stack-table tr, .stack-table td { display: block; width: 100%; }
+    .stack-table thead { display: none; }
+    .stack-table tr { padding: .75rem 1rem; }
+    .stack-table td { padding: .25rem 0; text-align: left; overflow-wrap: anywhere; }
+    .stack-table td[colspan] { padding: 1.25rem 0; text-align: center; }
+    .stack-table td[data-label] { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; text-align: right; }
+    .stack-table td[data-label]::before { content: attr(data-label); flex-shrink: 0; font-size: .75rem; line-height: 1.25rem; font-weight: 500; color: #64748b; }
+    .stack-table td.stack-actions { display: flex; gap: .5rem; padding-top: .625rem; }
+    .stack-table .stack-actions > * { flex: 1; margin: 0; }
+    .stack-table .stack-actions > a, .stack-table .stack-actions button { display: block; width: 100%; border: 1px solid #e2e8f0; border-radius: .375rem; padding: .5rem .75rem; text-align: center; font-weight: 600; }
+}
+
 /* Rich text written with the admin Trix editor (articles & descriptions). */
 .rich-text { overflow-wrap: anywhere; }
 .rich-text > * + * { margin-top: .75em; }
