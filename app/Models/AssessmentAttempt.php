@@ -16,6 +16,9 @@ class AssessmentAttempt extends Model
         100 => 'Sangat Baik',
     ];
 
+    /** Skor minimal agar Post-Assessment dinyatakan lulus. */
+    public const PASSING_SCORE = 70;
+
     protected $fillable = [
         'assessment_user_id',
         'type',
@@ -69,6 +72,11 @@ class AssessmentAttempt extends Model
         }
 
         return 'Sangat Baik';
+    }
+
+    public function isPassed(): bool
+    {
+        return round((float) $this->score) >= self::PASSING_SCORE;
     }
 
     public function finalizeScore(): void

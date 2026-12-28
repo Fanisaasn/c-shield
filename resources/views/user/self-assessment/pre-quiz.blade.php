@@ -21,14 +21,14 @@
     </section>
 
     <section class="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
-        @if (session('error'))
+        @if (session('error') || $errors->any())
             <div class="mb-6 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                {{ session('error') }}
+                {{ session('error') ?? $errors->first() }}
             </div>
         @endif
 
         <form method="POST" action="{{ route('self-assessment.pre.store') }}"
-              onsubmit="return validateQuiz(this);">
+              novalidate onsubmit="return validateQuiz(this);">
             @csrf
 
             @include('user.self-assessment._questions')

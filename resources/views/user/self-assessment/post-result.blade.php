@@ -45,11 +45,15 @@
                 </div>
             </div>
 
-            <div class="mt-5 flex justify-center">
+            <div class="mt-5 flex flex-wrap justify-center gap-2">
+                <span class="inline-flex items-center rounded-full border px-4 py-1.5 text-sm font-semibold {{ $attempt->isPassed() ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-red-200 bg-red-50 text-red-600' }}">
+                    {{ $attempt->isPassed() ? 'Lulus' : 'Belum Lulus' }}
+                </span>
                 <span class="inline-flex items-center rounded-full border px-4 py-1.5 text-sm font-semibold {{ $currentStyle['badge'] }}">
                     Tingkat Kesadaran: {{ $attempt->level }}
                 </span>
             </div>
+            <p class="mt-3 text-center text-xs text-slate-500">Skor minimal untuk lulus: {{ \App\Models\AssessmentAttempt::PASSING_SCORE }}.</p>
         </div>
 
         <div class="mt-6 rounded-xl border border-slate-200 bg-white p-6">

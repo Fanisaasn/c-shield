@@ -70,10 +70,20 @@ class SelfAssessmentController extends Controller
             'name' => 'required|string|max:255',
             'phone_last_digits' => 'required|digits:4',
             'gender' => 'required|in:Laki-laki,Perempuan',
-            'age' => 'required|integer|min:5|max:120',
+            'age' => 'required|integer|between:10,100',
             'education' => 'required|string|max:255',
             'domicile' => ['required', Rule::in(AssessmentUser::domicileOptions())],
             'occupation_status' => 'required|string|max:255',
+        ], [
+            'name.required' => 'Nama / inisial wajib diisi.',
+            'phone_last_digits.required' => '4 digit terakhir nomor HP wajib diisi.',
+            'phone_last_digits.digits' => 'Isi tepat 4 digit angka terakhir nomor HP.',
+            'gender.required' => 'Pilih jenis kelamin.',
+            'age.*' => 'Usia harus diisi dengan angka 10 sampai 100 tahun.',
+            'education.required' => 'Pilih pendidikan terakhir.',
+            'domicile.required' => 'Pilih domisili (kecamatan).',
+            'domicile.in' => 'Pilih domisili dari daftar yang tersedia.',
+            'occupation_status.required' => 'Pilih status / pekerjaan.',
         ]);
 
         $user = AssessmentUser::create($validated);
