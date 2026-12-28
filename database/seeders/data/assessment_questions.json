@@ -128,5 +128,415 @@
                 "order": 4
             }
         ]
+    },
+    {
+        "question": "Kata sandi email Anda diketahui orang lain. Pengaturan mana yang paling membantu mencegah orang itu masuk ke akun Anda?",
+        "order": 6,
+        "options": [
+            {
+                "text": "Foto profil yang disembunyikan",
+                "correct": false,
+                "order": 1
+            },
+            {
+                "text": "Kotak masuk yang rutin dibersihkan",
+                "correct": false,
+                "order": 2
+            },
+            {
+                "text": "Mode penyamaran (incognito) di browser",
+                "correct": false,
+                "order": 3
+            },
+            {
+                "text": "Verifikasi dua langkah yang sudah aktif",
+                "correct": true,
+                "order": 4
+            }
+        ]
+    },
+    {
+        "question": "Toko online tempat Anda punya akun mengalami kebocoran data. Kata sandinya sama dengan kata sandi email Anda. Tindakan mana yang tepat?",
+        "order": 7,
+        "options": [
+            {
+                "text": "Mengganti kata sandi akun di toko itu",
+                "correct": true,
+                "order": 1
+            },
+            {
+                "text": "Menghapus aplikasi toko itu agar datanya ikut terhapus",
+                "correct": false,
+                "order": 2
+            },
+            {
+                "text": "Mengganti kata sandi email dan akun lain yang memakai kata sandi sama",
+                "correct": true,
+                "order": 3
+            },
+            {
+                "text": "Menunggu pemberitahuan resmi sebelum mengganti kata sandi",
+                "correct": false,
+                "order": 4
+            }
+        ]
+    },
+    {
+        "question": "Anda punya banyak akun dengan kata sandi yang berbeda-beda. Cara menyimpan mana yang paling aman?",
+        "order": 8,
+        "options": [
+            {
+                "text": "Mencatatnya di chat WhatsApp ke diri sendiri",
+                "correct": false,
+                "order": 1
+            },
+            {
+                "text": "Menyimpannya di aplikasi pengelola kata sandi (password manager)",
+                "correct": true,
+                "order": 2
+            },
+            {
+                "text": "Menulisnya di spreadsheet dengan nama file yang disamarkan",
+                "correct": false,
+                "order": 3
+            },
+            {
+                "text": "Menyimpan foto catatannya di galeri ponsel",
+                "correct": false,
+                "order": 4
+            }
+        ]
+    },
+    {
+        "question": "Seorang kenalan mengirim file \"Undangan Pernikahan.pdf.apk\" lewat WhatsApp. Apa yang perlu Anda ketahui tentang file ini?",
+        "order": 9,
+        "options": [
+            {
+                "text": "File ini dokumen PDF, karena namanya memuat \".pdf\"",
+                "correct": false,
+                "order": 1
+            },
+            {
+                "text": "File ini aman, karena dikirim oleh orang yang Anda kenal",
+                "correct": false,
+                "order": 2
+            },
+            {
+                "text": "File ini aplikasi yang akan dipasang di ponsel, bukan undangan",
+                "correct": true,
+                "order": 3
+            },
+            {
+                "text": "File ini hanya berbahaya jika dibuka di komputer",
+                "correct": false,
+                "order": 4
+            }
+        ]
+    },
+    {
+        "question": "Anda menerima pesan WhatsApp berlogo instansi resmi: \"Anda terkena tilang elektronik. Buka tautan ini dalam 24 jam.\" Apa yang sebaiknya Anda lakukan?",
+        "order": 10,
+        "options": [
+            {
+                "text": "Membuka tautannya untuk melihat buktinya, tanpa mengisi data",
+                "correct": false,
+                "order": 1
+            },
+            {
+                "text": "Membalas pesan itu untuk meminta penjelasan",
+                "correct": false,
+                "order": 2
+            },
+            {
+                "text": "Meneruskannya ke grup keluarga agar semua waspada",
+                "correct": false,
+                "order": 3
+            },
+            {
+                "text": "Mengabaikan tautannya dan mengecek sendiri lewat situs resmi",
+                "correct": true,
+                "order": 4
+            }
+        ]
+    },
+    {
+        "question": "Anda akan membayar dengan QRIS di sebuah warung. Stikernya tampak baru ditempel di atas stiker lain. Apa yang sebaiknya Anda lakukan sebelum membayar?",
+        "order": 11,
+        "options": [
+            {
+                "text": "Mencocokkan nama penerima di aplikasi dengan pemilik warung",
+                "correct": true,
+                "order": 1
+            },
+            {
+                "text": "Langsung membayar, karena semua kode QRIS pasti resmi",
+                "correct": false,
+                "order": 2
+            },
+            {
+                "text": "Membayar Rp1.000 dulu; kalau berhasil, berarti kodenya asli",
+                "correct": false,
+                "order": 3
+            },
+            {
+                "text": "Memindai ulang dengan ponsel lain untuk memastikan kodenya terbaca",
+                "correct": false,
+                "order": 4
+            }
+        ]
+    },
+    {
+        "question": "Penjual di marketplace menawarkan harga lebih murah jika Anda transfer langsung ke rekeningnya. Apa risiko utamanya?",
+        "order": 12,
+        "options": [
+            {
+                "text": "Ongkos kirimnya menjadi lebih mahal",
+                "correct": false,
+                "order": 1
+            },
+            {
+                "text": "Transaksi Anda tidak lagi dilindungi sistem marketplace",
+                "correct": true,
+                "order": 2
+            },
+            {
+                "text": "Akun marketplace Anda otomatis terhapus",
+                "correct": false,
+                "order": 3
+            },
+            {
+                "text": "Barang akan sampai lebih lama dari biasanya",
+                "correct": false,
+                "order": 4
+            }
+        ]
+    },
+    {
+        "question": "Manakah tanda-tanda investasi bodong?",
+        "order": 13,
+        "options": [
+            {
+                "text": "Nilai investasinya bisa naik dan bisa turun",
+                "correct": false,
+                "order": 1
+            },
+            {
+                "text": "Menjanjikan untung tetap setiap hari tanpa risiko",
+                "correct": true,
+                "order": 2
+            },
+            {
+                "text": "Calon investor diminta membaca penjelasan risiko",
+                "correct": false,
+                "order": 3
+            },
+            {
+                "text": "Memberi bonus besar jika Anda merekrut anggota baru",
+                "correct": true,
+                "order": 4
+            }
+        ]
+    },
+    {
+        "question": "Beredar video seorang pejabat yang membagikan bantuan uang lewat sebuah nomor WhatsApp. Wajah dan suaranya terlihat asli. Apa yang sebaiknya Anda lakukan?",
+        "order": 14,
+        "options": [
+            {
+                "text": "Menghubungi nomornya, karena wajah dan suaranya cocok",
+                "correct": false,
+                "order": 1
+            },
+            {
+                "text": "Memercayainya jika sudah ditonton ratusan ribu orang",
+                "correct": false,
+                "order": 2
+            },
+            {
+                "text": "Membagikannya dulu agar orang lain tidak ketinggalan",
+                "correct": false,
+                "order": 3
+            },
+            {
+                "text": "Mencari konfirmasi di situs atau akun resmi instansinya",
+                "correct": true,
+                "order": 4
+            }
+        ]
+    },
+    {
+        "question": "Ransomware mengunci data korban lalu meminta tebusan. Persiapan apa yang paling membantu agar data Anda tetap bisa dipulihkan?",
+        "order": 15,
+        "options": [
+            {
+                "text": "Membuat cadangan data secara rutin",
+                "correct": true,
+                "order": 1
+            },
+            {
+                "text": "Menyiapkan uang untuk membayar tebusan",
+                "correct": false,
+                "order": 2
+            },
+            {
+                "text": "Mengganti nama file agar sulit ditemukan",
+                "correct": false,
+                "order": 3
+            },
+            {
+                "text": "Mengurangi kecerahan layar dan pemakaian baterai",
+                "correct": false,
+                "order": 4
+            }
+        ]
+    },
+    {
+        "question": "Anda sekeluarga sedang berlibur dan rumah kosong. Unggahan mana yang berisiko bagi keamanan Anda?",
+        "order": 16,
+        "options": [
+            {
+                "text": "Lokasi Anda saat ini",
+                "correct": true,
+                "order": 1
+            },
+            {
+                "text": "Foto tiket perjalanan",
+                "correct": true,
+                "order": 2
+            },
+            {
+                "text": "Foto pemandangan yang diunggah setelah pulang, tanpa data pribadi",
+                "correct": false,
+                "order": 3
+            },
+            {
+                "text": "Tanggal Anda akan kembali ke rumah",
+                "correct": true,
+                "order": 4
+            },
+            {
+                "text": "Resep makanan khas daerah yang Anda kunjungi",
+                "correct": false,
+                "order": 5
+            }
+        ]
+    },
+    {
+        "question": "Setelah memasang aplikasi dari tautan tidak dikenal, ponsel Anda bertingkah aneh. Langkah awal mana yang tepat?",
+        "order": 17,
+        "options": [
+            {
+                "text": "Membuka mobile banking untuk memindahkan saldo",
+                "correct": false,
+                "order": 1
+            },
+            {
+                "text": "Mematikan Wi-Fi dan data seluler di ponsel itu",
+                "correct": true,
+                "order": 2
+            },
+            {
+                "text": "Memasang beberapa antivirus sekaligus",
+                "correct": false,
+                "order": 3
+            },
+            {
+                "text": "Mencatat gejalanya dan aplikasi yang baru dipasang",
+                "correct": true,
+                "order": 4
+            },
+            {
+                "text": "Mengganti semua kata sandi lewat ponsel itu",
+                "correct": false,
+                "order": 5
+            }
+        ]
+    },
+    {
+        "question": "Anda menerima dokumen Word dari pengirim tidak dikenal. Saat dibuka, muncul permintaan untuk menekan \"Enable Content\" atau mengaktifkan macro. Apa yang sebaiknya Anda lakukan?",
+        "order": 18,
+        "options": [
+            {
+                "text": "Menekannya, karena itu bagian normal dari Word",
+                "correct": false,
+                "order": 1
+            },
+            {
+                "text": "Menekannya, lalu segera menutup dokumennya",
+                "correct": false,
+                "order": 2
+            },
+            {
+                "text": "Mengirim dokumennya ke rekan untuk dicoba dibuka",
+                "correct": false,
+                "order": 3
+            },
+            {
+                "text": "Tidak menekannya dan menutup dokumennya",
+                "correct": true,
+                "order": 4
+            }
+        ]
+    },
+    {
+        "question": "Seorang anak berkenalan dengan orang asing lewat gim online. Perilaku mana yang perlu diwaspadai?",
+        "order": 19,
+        "options": [
+            {
+                "text": "Meminta percakapan mereka dirahasiakan dari orang tua",
+                "correct": true,
+                "order": 1
+            },
+            {
+                "text": "Mengajak bermain di tim yang sama",
+                "correct": false,
+                "order": 2
+            },
+            {
+                "text": "Meminta foto pribadi si anak",
+                "correct": true,
+                "order": 3
+            },
+            {
+                "text": "Jarang membalas pesan",
+                "correct": false,
+                "order": 4
+            },
+            {
+                "text": "Mengajak bertemu langsung",
+                "correct": true,
+                "order": 5
+            }
+        ]
+    },
+    {
+        "question": "Akun media sosial Anda sempat dibajak, lalu Anda berhasil masuk lagi dan mengganti kata sandinya. Langkah berikutnya mana yang tepat?",
+        "order": 20,
+        "options": [
+            {
+                "text": "Mengganti foto profil agar pelaku tidak mengenali akun Anda",
+                "correct": false,
+                "order": 1
+            },
+            {
+                "text": "Mengeluarkan semua perangkat yang masih login",
+                "correct": true,
+                "order": 2
+            },
+            {
+                "text": "Memeriksa email dan nomor telepon pemulihan",
+                "correct": true,
+                "order": 3
+            },
+            {
+                "text": "Memberi tahu teman agar tidak ikut tertipu",
+                "correct": true,
+                "order": 4
+            },
+            {
+                "text": "Mengembalikan kata sandi lama agar tidak lupa",
+                "correct": false,
+                "order": 5
+            }
+        ]
     }
 ]

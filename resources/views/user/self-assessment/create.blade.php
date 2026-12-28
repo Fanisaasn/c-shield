@@ -72,9 +72,11 @@
                 </div>
 
                 <div>
-                    <label for="age" class="block text-sm font-medium text-navy-900">Usia</label>
-                    <input type="number" name="age" id="age" value="{{ old('age') }}" min="5" max="120" required
+                    <label for="age" class="block text-sm font-medium text-navy-900">Usia (tahun)</label>
+                    <input type="number" name="age" id="age" value="{{ old('age') }}" min="10" max="100" step="1" inputmode="numeric" required
+                           placeholder="Contoh: 21" aria-describedby="age-hint"
                            class="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600">
+                    <p id="age-hint" class="mt-1 text-xs text-slate-500" aria-live="polite">Isi usia 10 sampai 100 tahun.</p>
                     @error('age')
                         <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
                     @enderror
@@ -155,7 +157,7 @@
                     : form.elements[name].value.trim();
                 if (!value) return messages[name];
                 if (name === 'phone_last_digits' && !/^\d{4}$/.test(value)) return 'Isi tepat 4 digit angka terakhir nomor HP.';
-                if (name === 'age' && (!/^\d+$/.test(value) || value < 5 || value > 120)) return 'Isi usia dengan angka antara 5 dan 120.';
+                if (name === 'age' && (!/^\d+$/.test(value) || value < 10 || value > 100)) return 'Usia harus diisi dengan angka 10 sampai 100 tahun.';
                 return null;
             };
 
@@ -207,6 +209,11 @@
                 });
             });
 
+            // Warn about an out-of-range age as soon as the field is left.
+            form.elements.age.addEventListener('blur', () => {
+                if (form.elements.age.value) showError('age', errorFor('age'));
+            });
+
             // Server-side errors: mark the fields too.
             form.querySelectorAll('p.text-red-600').forEach((p) => {
                 p.closest('.space-y-5 > div')?.querySelectorAll('input:not([type=radio]), select').forEach((el) => {
@@ -217,3 +224,4 @@
     </script>
 
 @endsection
+
